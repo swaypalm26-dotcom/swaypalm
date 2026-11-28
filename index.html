@@ -10,11 +10,14 @@
 <button onclick="pay()">Pay with M-Pesa</button><p id="msg"></p></div>
 <div class="card"><h3>Raw Burmese Curly Hair - $245</h3><button onclick="window.open('https://wa.me/254712345678?text=Hi, I saw your Hair on SwayPalm for $245, is it available?')">Order on WhatsApp</button></div>
 <script>
-async function pay(){
+function pay(){
   const phone=document.getElementById('phone').value;
   const business=document.getElementById('business').value;
-  document.getElementById('msg').innerText='Sending STK Push to '+phone+'... Check your phone and enter M-Pesa PIN';
-  await fetch('/api/mpesa-stk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,business,amount:12})});
+  if(!phone || phone.length < 10){ alert('Enter your M-Pesa phone e.g. 0705605477'); return; }
+  document.getElementById('msg').innerText='✅ Use MANUAL PAY below - Paybill 247247 Account 0460180118328 Amount $12. Then enter your M-Pesa code.';
+  document.getElementById('msg').scrollIntoView({behavior:'smooth'});
+  window.scrollTo(0, document.body.scrollHeight);
+},headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,business,amount:12})});
 MANUAL PAY - 522522 + PHONE AS ACCOUNT -->
 <div style="margin-top:15px; padding:15px; border:1px dashed #22c55e; border-radius:12px; text-align:center;">
   <p style="font-weight:bold; margin:0;">Didn't get M-Pesa prompt?</p>
